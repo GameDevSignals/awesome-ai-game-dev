@@ -1,0 +1,1217 @@
+{
+  "sections": [
+    {
+      "slug": "sprites",
+      "title": "2D sprites and pixel animation",
+      "question": "Which parts of a character can a reference image, a pose sequence, a neighboring frame or a fixed palette preserve?",
+      "papers": [
+        {
+          "id": "2412.03685",
+          "title": "Sprite Sheet Diffusion: Generate Game Character for Animation",
+          "authors": [
+            "Cheng-An Hsieh",
+            "Jing Zhang",
+            "Ava Yan"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2412.03685v2",
+          "short": "Sprite Sheet Diffusion",
+          "reading_note": "Sections 3.1–3.3 follow a reference character and a sequence of poses from pose extraction through temporal generation. Read them in order to see where a bad joint can propagate into the sheet.",
+          "suggested_test": "Move only the sword wrist in the pose guide. At the contact frame, compare the wrist, sword tip and hat width against the unchanged version at native sprite scale.",
+          "companion": {
+            "label": "Author project",
+            "url": "https://chenganhsieh.github.io/spritesheet-diffusion/"
+          }
+        },
+        {
+          "id": "palette-imputation",
+          "title": "Imputation of missing pixel art character poses with differentiable palette quantization",
+          "authors": [
+            "Flávio Coutinho",
+            "Lucas G.S. Chaves",
+            "Luiz Chaimowicz"
+          ],
+          "year": 2025,
+          "source": "Entertainment Computing",
+          "url": "https://doi.org/10.1016/j.entcom.2025.101021",
+          "short": "Missing poses and palette quantization",
+          "reading_note": "The authors infer a missing directional view of a pixel character and integrate palette quantization into learning. The palette experiments are especially relevant when the same coat must keep its accent colors across views.",
+          "suggested_test": "Hide one artist-drawn facing. Compare the generated facing to the withheld sprite, counting off-palette foreground pixels and checking which shoulder carries the costume accent.",
+          "companion": {
+            "label": "Publisher",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/S1875952125001016"
+          }
+        },
+        {
+          "id": "2610.16423",
+          "title": "Low-Cost Deep Learning for Automated Keyframe Interpolation in Sprite Animation",
+          "authors": [
+            "Kenneth Alonso",
+            "Gustavo Patow"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2610.16423v1",
+          "short": "Pixel-art in-betweening",
+          "reading_note": "The authors adapt an interpolation network to RGBA sprites and gate blending with alpha. Their comparison uses 42 test triplets, a useful scale to keep in mind when interpreting the reported advantage.",
+          "suggested_test": "Remove the middle image from an authored three-frame attack. Compare the reconstruction with a repeated frame and an optical-flow baseline. Inspect thin edges on black and white."
+        },
+        {
+          "id": "2610.27253",
+          "title": "Neural Controlled Directional Frame Generation for Sprite Animation",
+          "authors": [
+            "Kenneth Alonso",
+            "Gustavo Patow"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2610.27253v1",
+          "short": "Previous, middle or next sprite frame",
+          "reading_note": "Three related networks reconstruct a previous, middle or next frame from two neighbors. The paper reports 280 training triplets and 42 test triplets. Read it alongside the same lead author's interpolation paper.",
+          "suggested_test": "From one held-out sequence, hide each position in turn. Track the sword-tip error separately for anticipation, impact and recovery."
+        },
+        {
+          "id": "2405.17933",
+          "title": "ToonCrafter: Generative Cartoon Interpolation",
+          "authors": [
+            "Jinbo Xing",
+            "Hanyuan Liu",
+            "Menghan Xia",
+            "Yong Zhang",
+            "Xintao Wang",
+            "Ying Shan",
+            "Tien-Tsin Wong"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2405.17933v1",
+          "short": "ToonCrafter",
+          "reading_note": "Two drawn keyframes guide cartoon interpolation. The dual-reference decoder and optional sketch guidance are useful when a limb disappears behind clothing and later reappears.",
+          "suggested_test": "Fix two endpoint drawings with a hand hidden by a cape. Add a single sketch at the difficult crossing and compare hand identity and cape layering."
+        },
+        {
+          "id": "surrey-sprites",
+          "title": "Sprite Sheet Generation using a Diffusion Model",
+          "authors": [
+            "Hei Lit Wong",
+            "Marco Volino"
+          ],
+          "year": 2025,
+          "source": "CVMP poster",
+          "url": "https://marcovolino.github.io/docs/papers/2025-wong-cvmp.pdf",
+          "short": "Portrait to sprite sheet",
+          "reading_note": "This one-page author paper compares applying a pixelation filter after animating a portrait with putting pixelation earlier in the pipeline. The architecture diagram identifies appearance, pose and temporal inputs.",
+          "suggested_test": "Give both routes the same portrait and pose sequence. Compare silhouette, palette size and recognition of the face after reducing both outputs to game resolution.",
+          "companion": {
+            "label": "Author poster",
+            "url": "https://marcovolino.github.io/docs/posters/2025-wong-cvmp.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "motion",
+      "title": "Character motion, skeletons and rigging",
+      "question": "How do you drive a character, keep a foot planted and reach a pose on the intended tick?",
+      "papers": [
+        {
+          "id": "2311.17117",
+          "title": "Animate Anyone: Consistent and Controllable Image-to-Video Synthesis for Character Animation",
+          "authors": [
+            "Li Hu",
+            "Xin Gao",
+            "Peng Zhang",
+            "Ke Sun",
+            "Bang Zhang",
+            "Liefeng Bo"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2311.17117v3",
+          "short": "Animate Anyone",
+          "reading_note": "ReferenceNet carries appearance from the source image while a pose sequence drives the character. The architecture is a starting point for tracing identity loss during large movements.",
+          "suggested_test": "Replay one lunge with an identical pose guide for two costumes. Track a cuff and a scarf across the point where the wrists overlap."
+        },
+        {
+          "id": "2509.14055",
+          "title": "Wan-Animate: Unified Character Animation and Replacement with Holistic Replication",
+          "authors": [
+            "Gang Cheng",
+            "Xin Gao",
+            "Li Hu",
+            "Siqi Hu",
+            "Mingyang Huang",
+            "Chaonan Ji",
+            "Ju Li",
+            "Dechao Meng",
+            "Jinwei Qi",
+            "Penchong Qiao",
+            "Zhen Shen",
+            "Yafei Song",
+            "Ke Sun",
+            "Linrui Tian",
+            "Feng Wang",
+            "Guangyuan Wang",
+            "Qi Wang",
+            "Zhongjian Wang",
+            "Jiayu Xiao",
+            "Sheng Xu",
+            "Bang Zhang",
+            "Peng Zhang",
+            "Xindi Zhang",
+            "Zhe Zhang",
+            "Jingren Zhou",
+            "Lian Zhuo"
+          ],
+          "year": 2025,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2509.14055v1",
+          "short": "Wan-Animate",
+          "reading_note": "The animation and replacement modes use different conditioning. Body skeletons and facial features guide movement, while the paper describes an auxiliary relighting adapter for character replacement.",
+          "suggested_test": "Drive a flat-colored character with a source actor under colored light. Sample the costume on several frames and record which mode or adapter was enabled."
+        },
+        {
+          "id": "2608.06009",
+          "title": "Wan-Animate-2: Pushing the Application Boundaries of Character Animation",
+          "authors": [
+            "Guangyuan Wang",
+            "Li Hu",
+            "Dechao Meng",
+            "Zhongyi Zhang",
+            "Peng Zhang",
+            "Xindi Zhang",
+            "Mingyang Huang",
+            "Ruoshi Zhang",
+            "Ke Sun",
+            "Zhe Zhang",
+            "Xingjun Wang",
+            "Gang Cheng",
+            "Hai Xu",
+            "Bang Zhang"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2608.06009v2",
+          "short": "Wan-Animate-2",
+          "reading_note": "The revised approach consumes the driving video directly and introduces text-conditioned viewpoint control. Compare that input design with the explicit motion extraction in Wan-Animate.",
+          "suggested_test": "Use a driving clip in which an arm briefly crosses the torso. Request a fixed side view and inspect the hidden elbow and camera angle through the crossing."
+        },
+        {
+          "id": "2005.00559",
+          "title": "RigNet: Neural Rigging for Articulated Characters",
+          "authors": [
+            "Zhan Xu",
+            "Yang Zhou",
+            "Evangelos Kalogerakis",
+            "Chris Landreth",
+            "Karan Singh"
+          ],
+          "year": 2020,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2005.00559v2",
+          "short": "RigNet",
+          "reading_note": "RigNet predicts a skeleton and skinning weights for an input 3D character mesh. Inspect the joint placement and weight assignment as separate sources of deformation.",
+          "suggested_test": "Rig a plain mannequin, display its weights, and bend an elbow through 90 degrees. Save the joint positions and a close-up of the inner bend."
+        },
+        {
+          "id": "2102.04942",
+          "title": "Robust Motion In-betweening",
+          "authors": [
+            "Félix G. Harvey",
+            "Mike Yurick",
+            "Derek Nowrouzezahrai",
+            "Christopher Pal"
+          ],
+          "year": 2021,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2102.04942v1",
+          "short": "Robust Motion In-betweening",
+          "reading_note": "A recurrent motion model bridges sparse 3D keyframes using time-to-arrival information. Read the transition-length experiment if an action must reach a pose on a specific game tick.",
+          "suggested_test": "Keep the start and impact poses fixed and request two transition lengths. Check the actual contact tick and accumulated foot slide in both clips."
+        },
+        {
+          "id": "1804.02717",
+          "title": "DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills",
+          "authors": [
+            "Xue Bin Peng",
+            "Pieter Abbeel",
+            "Sergey Levine",
+            "Michiel van de Panne"
+          ],
+          "year": 2018,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/1804.02717v3",
+          "short": "DeepMimic",
+          "reading_note": "A physics-based character learns a control policy from reference motion and task rewards. Read the motion tracking and recovery examples for the trade-off between imitation and balance.",
+          "suggested_test": "Give the simulated character the same small push at three phases of one motion. Record whether the planted foot slides or the character recovers balance."
+        },
+        {
+          "id": "2209.14916",
+          "title": "Human Motion Diffusion Model",
+          "authors": [
+            "Guy Tevet",
+            "Sigal Raab",
+            "Brian Gordon",
+            "Yonatan Shafir",
+            "Daniel Cohen-Or",
+            "Amit H. Bermano"
+          ],
+          "year": 2022,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2209.14916v2",
+          "short": "Human Motion Diffusion Model",
+          "reading_note": "MDM generates skeletal human motion and supports conditioning and motion editing. Its geometric losses make foot contact and joint trajectories worth inspecting before rendering a character.",
+          "suggested_test": "Generate several motions from one action description and draw the root and ankle trajectories. Mark the planted intervals before comparing the rendered clips."
+        }
+      ]
+    },
+    {
+      "slug": "transparency",
+      "title": "Transparency, matting and segmentation",
+      "question": "Do you need an alpha channel from generation, a matte for existing footage, or a silhouette to track?",
+      "papers": [
+        {
+          "id": "2509.24979",
+          "title": "Video Generation with Stable Transparency via Shiftable RGB-A Distribution Learner",
+          "authors": [
+            "Haotian Dong",
+            "Wenjing Wang",
+            "Chen Li",
+            "Jing Lyu",
+            "Di Lin"
+          ],
+          "year": 2025,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2509.24979v3",
+          "short": "Wan-Alpha",
+          "reading_note": "The paper studies joint RGB and alpha generation for video, including how it separates their distributions during training and sampling. Check the project's released input modes when a character reference is required.",
+          "suggested_test": "Write down the checkpoint and its supported inputs. On a short clip inspect the raw alpha, then composite three frames on black and white and count partial-alpha pixels inside opaque costume regions.",
+          "companion": {
+            "label": "Author project",
+            "url": "https://donghaotian123.github.io/Wan-Alpha/"
+          }
+        },
+        {
+          "id": "2402.17113",
+          "title": "Transparent Image Layer Diffusion using Latent Transparency",
+          "authors": [
+            "Lvmin Zhang",
+            "Maneesh Agrawala"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "4",
+          "url": "https://arxiv.org/abs/2402.17113v4",
+          "short": "LayerDiffuse",
+          "reading_note": "The paper represents transparency in the latent space of an image diffusion model and examines layered image generation. Its experiments concern still images.",
+          "suggested_test": "Composite a generated still with translucent glass over black, white and a saturated color. Compare its edges with an opaque icon from the same run settings."
+        },
+        {
+          "id": "2108.11515",
+          "title": "Robust High-Resolution Video Matting with Temporal Guidance",
+          "authors": [
+            "Shanchuan Lin",
+            "Linjie Yang",
+            "Imran Saleemi",
+            "Soumyadip Sengupta"
+          ],
+          "year": 2021,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2108.11515v1",
+          "short": "Robust Video Matting",
+          "reading_note": "A recurrent model uses information across frames for human video matting. Human footage is the paper's domain, so painted edges and narrow accessories make useful transfer tests.",
+          "suggested_test": "Use a short clip with a visible gap between sleeve and body. Compare the matte with a hand-labeled frame at the widest gap and after it closes.",
+          "companion": {
+            "label": "Code",
+            "url": "https://github.com/PeterL1n/RobustVideoMatting"
+          }
+        },
+        {
+          "id": "2408.00714",
+          "title": "SAM 2: Segment Anything in Images and Videos",
+          "authors": [
+            "Nikhila Ravi",
+            "Valentin Gabeur",
+            "Yuan-Ting Hu",
+            "Ronghang Hu",
+            "Chaitanya Ryali",
+            "Tengyu Ma",
+            "Haitham Khedr",
+            "Roman Rädle",
+            "Chloe Rolland",
+            "Laura Gustafson",
+            "Eric Mintun",
+            "Junting Pan",
+            "Kalyan Vasudev Alwala",
+            "Nicolas Carion",
+            "Chao-Yuan Wu",
+            "Ross Girshick",
+            "Piotr Dollár",
+            "Christoph Feichtenhofer"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2408.00714v2",
+          "short": "SAM 2",
+          "reading_note": "Prompted video segmentation propagates an object's mask through time. Its output answers which pixels belong to the object. A separate compositing test is needed to judge partial opacity.",
+          "suggested_test": "Click the scarf on the first frame, let it cross the torso, and count correction clicks and frames until the intended silhouette returns.",
+          "companion": {
+            "label": "Code",
+            "url": "https://github.com/facebookresearch/sam2"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "evaluation",
+      "title": "Animation and video quality evaluation",
+      "question": "Which measurements reveal appearance drift, weak motion or implausible anatomy in a clip?",
+      "papers": [
+        {
+          "id": "2311.17982",
+          "title": "VBench: Comprehensive Benchmark Suite for Video Generative Models",
+          "authors": [
+            "Ziqi Huang",
+            "Yinan He",
+            "Jiashuo Yu",
+            "Fan Zhang",
+            "Chenyang Si",
+            "Yuming Jiang",
+            "Yuanhan Zhang",
+            "Tianxing Wu",
+            "Qingyang Jin",
+            "Nattapol Chanpaisit",
+            "Yaohui Wang",
+            "Xinyuan Chen",
+            "Limin Wang",
+            "Dahua Lin",
+            "Yu Qiao",
+            "Ziwei Liu"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2311.17982v1",
+          "short": "VBench",
+          "reading_note": "The benchmark breaks video quality into dimensions including subject consistency, motion smoothness and dynamic degree. The per-dimension results are useful for diagnosing a visually stable clip that barely moves.",
+          "suggested_test": "Score a held pose, a smooth but off-model run and an authored run separately. See which dimensions distinguish the three before combining any scores."
+        },
+        {
+          "id": "2503.21755",
+          "title": "VBench-2.0: Advancing Video Generation Benchmark Suite for Intrinsic Faithfulness",
+          "authors": [
+            "Dian Zheng",
+            "Ziqi Huang",
+            "Hongbo Liu",
+            "Kai Zou",
+            "Yinan He",
+            "Fan Zhang",
+            "Lulu Gu",
+            "Yuanhan Zhang",
+            "Jingwen He",
+            "Wei-Shi Zheng",
+            "Yu Qiao",
+            "Ziwei Liu"
+          ],
+          "year": 2025,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2503.21755v2",
+          "short": "VBench-2.0",
+          "reading_note": "This benchmark extends evaluation to capabilities including human fidelity, physics and controllability. Its fine-grained examples suggest failure cases for an art team's review set.",
+          "suggested_test": "Prepare a clip with a duplicated limb and another with a sliding support foot. Compare automated scores with independent judgments from two animators."
+        }
+      ]
+    },
+    {
+      "slug": "efficiency",
+      "title": "Model adaptation and inference speed",
+      "question": "Should you train an adapter, distill the sampler, cache computations or stream a clip?",
+      "papers": [
+        {
+          "id": "2106.09685",
+          "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+          "authors": [
+            "Edward J. Hu",
+            "Yelong Shen",
+            "Phillip Wallis",
+            "Zeyuan Allen-Zhu",
+            "Yuanzhi Li",
+            "Shean Wang",
+            "Lu Wang",
+            "Weizhu Chen"
+          ],
+          "year": 2021,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2106.09685v2",
+          "short": "LoRA",
+          "reading_note": "The original LoRA paper explains freezing base weights and learning low-rank updates in language models. Its rank and placement experiments help design an adapter comparison for a separate video model.",
+          "suggested_test": "Hold the base checkpoint, training budget and test characters fixed. Compare a shared adapter with style-specific adapters on both pixel-art and painted holdouts."
+        },
+        {
+          "id": "2202.00512",
+          "title": "Progressive Distillation for Fast Sampling of Diffusion Models",
+          "authors": [
+            "Tim Salimans",
+            "Jonathan Ho"
+          ],
+          "year": 2022,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2202.00512v2",
+          "short": "Progressive distillation",
+          "reading_note": "A teacher's sampling trajectory is compressed into a student with progressively fewer sampling steps. Read the teacher–student construction before interpreting a low-step preset.",
+          "suggested_test": "Compare a matched teacher and distilled student on the same inputs. Record actual model evaluations, warm runtime and how often the contact pose survives across seeds."
+        },
+        {
+          "id": "2411.19108",
+          "title": "Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model",
+          "authors": [
+            "Feng Liu",
+            "Shiwei Zhang",
+            "Xiaofeng Wang",
+            "Yujie Wei",
+            "Haonan Qiu",
+            "Yuzhong Zhao",
+            "Yingya Zhang",
+            "Qixiang Ye",
+            "Fang Wan"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2411.19108v2",
+          "short": "TeaCache",
+          "reading_note": "TeaCache uses timestep embeddings to estimate changes and reuse computations across denoising steps. The threshold and the paper's quality–speed comparison are the important parts.",
+          "suggested_test": "On a compatible implementation, sweep the cache threshold. Fix seed and clip length, time warm jobs and inspect the one frame with the fastest motion.",
+          "companion": {
+            "label": "Code",
+            "url": "https://github.com/ali-vilab/TeaCache"
+          }
+        },
+        {
+          "id": "2412.07772",
+          "title": "From Slow Bidirectional to Fast Autoregressive Video Diffusion Models",
+          "authors": [
+            "Tianwei Yin",
+            "Qiang Zhang",
+            "Richard Zhang",
+            "William T. Freeman",
+            "Fredo Durand",
+            "Eli Shechtman",
+            "Xun Huang"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "4",
+          "url": "https://arxiv.org/abs/2412.07772v4",
+          "short": "CausVid",
+          "reading_note": "CausVid adapts bidirectional video diffusion into causal, autoregressive generation and applies distillation. Time to the first visible frame and time to a complete clip answer different product questions.",
+          "suggested_test": "For the same duration and resolution, record first-frame latency, complete-clip latency and late-frame identity drift. Keep all three numbers with the output."
+        }
+      ]
+    },
+    {
+      "slug": "assets-3d",
+      "title": "3D assets, meshes and textures",
+      "question": "Which representation can a game engine actually import, light and display within its budget?",
+      "papers": [
+        {
+          "id": "2412.01506",
+          "title": "Structured 3D Latents for Scalable and Versatile 3D Generation",
+          "authors": [
+            "Jianfeng Xiang",
+            "Zelong Lv",
+            "Sicheng Xu",
+            "Yu Deng",
+            "Ruicheng Wang",
+            "Bowen Zhang",
+            "Dong Chen",
+            "Xin Tong",
+            "Jiaolong Yang"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2412.01506v3",
+          "short": "TRELLIS",
+          "reading_note": "A structured latent representation supports decoding a generated asset into several 3D formats. Inspect the mesh decoder if the downstream deliverable is a conventional engine asset.",
+          "suggested_test": "Generate one asymmetric prop, export its mesh and compare the unseen side, silhouette and file size after importing it into the target engine.",
+          "companion": {
+            "label": "Code",
+            "url": "https://github.com/microsoft/TRELLIS"
+          }
+        },
+        {
+          "id": "2501.12202",
+          "title": "Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation",
+          "authors": [
+            "Zibo Zhao",
+            "Zeqiang Lai",
+            "Qingxiang Lin",
+            "Yunfei Zhao",
+            "Haolin Liu",
+            "Shuhui Yang",
+            "Yifei Feng",
+            "Mingxin Yang",
+            "Sheng Zhang",
+            "Xianghui Yang",
+            "Huiwen Shi",
+            "Sicong Liu",
+            "Junta Wu",
+            "Yihang Lian",
+            "Fan Yang",
+            "Ruining Tang",
+            "Zebin He",
+            "Xinzhou Wang",
+            "Jian Liu",
+            "Xuhui Zuo",
+            "Zhuo Chen",
+            "Biwen Lei",
+            "Haohan Weng",
+            "Jing Xu",
+            "Yiling Zhu",
+            "Xinhai Liu",
+            "Lixin Xu",
+            "Changrong Hu",
+            "Shaoxiong Yang",
+            "Song Zhang",
+            "Yang Liu",
+            "Tianyu Huang",
+            "Lifu Wang",
+            "Jihong Zhang",
+            "Meng Chen",
+            "Liang Dong",
+            "Yiwen Jia",
+            "Yulin Cai",
+            "Jiaao Yu",
+            "Yixuan Tang",
+            "Hao Zhang",
+            "Zheng Ye",
+            "Peng He",
+            "Runzhou Wu",
+            "Chao Zhang",
+            "Yonghao Tan",
+            "Jie Xiao",
+            "Yangyu Tao",
+            "Jianchen Zhu",
+            "Jinbao Xue",
+            "Kai Liu",
+            "Chongqing Zhao",
+            "Xinming Wu",
+            "Zhichao Hu",
+            "Lei Qin",
+            "Jianbing Peng",
+            "Zhan Li",
+            "Minghui Chen",
+            "Xipeng Zhang",
+            "Lin Niu",
+            "Paige Wang",
+            "Yingkai Wang",
+            "Haozhao Kuang",
+            "Zhongyi Fan",
+            "Xu Zheng",
+            "Weihao Zhuang",
+            "YingPing He",
+            "Tian Liu",
+            "Yong Yang",
+            "Di Wang",
+            "Yuhong Liu",
+            "Jie Jiang",
+            "Jingwei Huang",
+            "Chunchao Guo"
+          ],
+          "year": 2025,
+          "source": "arXiv",
+          "revision": "5",
+          "url": "https://arxiv.org/abs/2501.12202v5",
+          "short": "Hunyuan3D 2.0",
+          "reading_note": "The system separates shape generation and texture synthesis. This makes it possible to inspect the untextured mesh before deciding whether a visual defect lies in geometry or paint.",
+          "suggested_test": "Render an untextured turntable and a textured turntable of the same mesh under fixed lighting. Check one thin handle and one texture seam in both."
+        },
+        {
+          "id": "2406.10163",
+          "title": "MeshAnything: Artist-Created Mesh Generation with Autoregressive Transformers",
+          "authors": [
+            "Yiwen Chen",
+            "Tong He",
+            "Di Huang",
+            "Weicai Ye",
+            "Sijin Chen",
+            "Jiaxiang Tang",
+            "Xin Chen",
+            "Zhongang Cai",
+            "Lei Yang",
+            "Gang Yu",
+            "Guosheng Lin",
+            "Chi Zhang"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2406.10163v2",
+          "short": "MeshAnything",
+          "reading_note": "A shape-conditioned autoregressive model generates meshes modeled on artist-created topology. The paper's wireframes are relevant when the face budget matters more than a flattering render.",
+          "suggested_test": "Compare the generated wireframe with a decimated version at a similar face count. Inspect a narrow bevel and a hole from three camera distances."
+        },
+        {
+          "id": "2310.15008",
+          "title": "Wonder3D: Single Image to 3D using Cross-Domain Diffusion",
+          "authors": [
+            "Xiaoxiao Long",
+            "Yuan-Chen Guo",
+            "Cheng Lin",
+            "Yuan Liu",
+            "Zhiyang Dou",
+            "Lingjie Liu",
+            "Yuexin Ma",
+            "Song-Hai Zhang",
+            "Marc Habermann",
+            "Christian Theobalt",
+            "Wenping Wang"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2310.15008v3",
+          "short": "Wonder3D",
+          "reading_note": "The method predicts multi-view colors and surface normals from one image and fuses them into geometry. Intermediate views help locate where single-view ambiguity enters the reconstruction.",
+          "suggested_test": "Use a prop with a mark on only one side. Compare the predicted normal maps, color views and final mesh for a duplicated mark or an invented bump."
+        }
+      ]
+    },
+    {
+      "slug": "levels",
+      "title": "Level design and procedural content",
+      "question": "Can generated levels satisfy design constraints, remain solvable and still play differently?",
+      "papers": [
+        {
+          "id": "1702.00539",
+          "title": "Procedural Content Generation via Machine Learning (PCGML)",
+          "authors": [
+            "Adam Summerville",
+            "Sam Snodgrass",
+            "Matthew Guzdial",
+            "Christoffer Holmgård",
+            "Amy K. Hoover",
+            "Aaron Isaksen",
+            "Andy Nealen",
+            "Julian Togelius"
+          ],
+          "year": 2017,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/1702.00539v3",
+          "short": "Procedural content generation via machine learning",
+          "reading_note": "This survey organizes functional game content by representation, training data and generation method. Its design questions still help choose how a level or card should be encoded.",
+          "suggested_test": "Represent one small level as tiles and as a connectivity graph. List which constraints each makes easy to express, including one-way drops and reachable exits."
+        },
+        {
+          "id": "2001.09212",
+          "title": "PCGRL: Procedural Content Generation via Reinforcement Learning",
+          "authors": [
+            "Ahmed Khalifa",
+            "Philip Bontrager",
+            "Sam Earle",
+            "Julian Togelius"
+          ],
+          "year": 2020,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2001.09212v3",
+          "short": "PCGRL",
+          "reading_note": "Procedural content generation becomes a sequence of edits by an agent. The representation of an edit and the reward both shape the levels that emerge.",
+          "suggested_test": "Keep the map size and edit budget fixed. Change only the weight for path length and measure solved fraction and actual route length with the same solver."
+        },
+        {
+          "id": "2302.05981",
+          "title": "MarioGPT: Open-Ended Text2Level Generation through Large Language Models",
+          "authors": [
+            "Shyam Sudhakaran",
+            "Miguel González-Duque",
+            "Claire Glanois",
+            "Matthias Freiberger",
+            "Elias Najarro",
+            "Sebastian Risi"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2302.05981v3",
+          "short": "MarioGPT",
+          "reading_note": "The authors generate tile levels from text and combine that approach with novelty search. The evaluation separates requested features from the behavior of a player path.",
+          "suggested_test": "Request two levels differing only in enemy count. Count tile features, then replay an identical controller to compare reachable routes."
+        },
+        {
+          "id": "2007.05674",
+          "title": "Illuminating Mario Scenes in the Latent Space of a Generative Adversarial Network",
+          "authors": [
+            "Matthew C. Fontaine",
+            "Ruilin Liu",
+            "Ahmed Khalifa",
+            "Jignesh Modi",
+            "Julian Togelius",
+            "Amy K. Hoover",
+            "Stefanos Nikolaidis"
+          ],
+          "year": 2020,
+          "source": "arXiv",
+          "revision": "4",
+          "url": "https://arxiv.org/abs/2007.05674v4",
+          "short": "Illuminating Mario scenes",
+          "reading_note": "Quality-diversity search catalogs playable scenes by designer-selected gameplay measures. Read how the archive is organized to see which combinations remain unexplored.",
+          "suggested_test": "Build a small grid indexed by jump count and enemy count. Fill each cell with a solver-verified level and inspect the empty cells."
+        }
+      ]
+    },
+    {
+      "slug": "engine-agents",
+      "title": "Coding agents in game engines",
+      "question": "What proves that an AI-authored feature works when the game runs, including on a second client?",
+      "papers": [
+        {
+          "id": "2602.11103",
+          "title": "GameDevBench: Evaluating Agentic Capabilities Through Game Development",
+          "authors": [
+            "Wayne Chi",
+            "Yixiong Fang",
+            "Arnav Yayavaram",
+            "Siddharth Yayavaram",
+            "Seth Karten",
+            "Qiuhong Anna Wei",
+            "Runkun Chen",
+            "Alexander Wang",
+            "Valerie Chen",
+            "Ameet Talwalkar",
+            "Chris Donahue"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2602.11103v2",
+          "short": "GameDevBench",
+          "reading_note": "Tutorial-derived tasks ask coding agents to work on game projects with visual assets. The comparisons using image and video feedback are directly relevant to editor automation.",
+          "suggested_test": "Give an agent one sprite-transition bug. Replay identical inputs with a text log alone and with a play-mode capture, then verify the transition in the engine."
+        },
+        {
+          "id": "2606.17861",
+          "title": "GameCraft-Bench: Can Agents Build Playable Games End-to-End in a Real Game Engine?",
+          "authors": [
+            "Tongxu Luo",
+            "Rongsheng Wang",
+            "Jiaxi Bi",
+            "Chenming Xu",
+            "Zhengyang Tang",
+            "Jianlong Chen",
+            "Juhao Liang",
+            "Ke Ji",
+            "Shuqi Guo",
+            "Yuhao Du",
+            "Fan Bu",
+            "Wenyu Du",
+            "Xiaotong Zhang",
+            "Kyle Li",
+            "Shaobo Wang",
+            "Linfeng Zhang",
+            "Yuxuan Liu",
+            "Xin Lai",
+            "Chenxin Li",
+            "Yiduo Guo",
+            "Zhexin Zhang",
+            "Xinyuan Wang",
+            "Tianyi Bai",
+            "Ziniu Li",
+            "Benyou Wang"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2606.17861v1",
+          "short": "GameCraft-Bench",
+          "reading_note": "This benchmark asks for complete playable Godot games and evaluates replayed interactions against a rubric. Read the criteria for both functional behavior and player feedback.",
+          "suggested_test": "Specify a small pick-up-and-exit game. Replay the intended route and save separate checks for item collection, visible feedback and completion.",
+          "companion": {
+            "label": "Author project",
+            "url": "https://tongxuluo.github.io/gamecraft-bench-website/"
+          }
+        },
+        {
+          "id": "2607.03525",
+          "title": "GameEngineBench: Full-Session Verification of Coding Agents in a Networked Game Engine",
+          "authors": [
+            "Brian La",
+            "Sungbin Jo",
+            "Sejoon Chang",
+            "Ben Kim",
+            "Junyoung Bae",
+            "Aamish Ahmad Beg",
+            "Sei Chang",
+            "Gonzalo Gonzalez-Pumariega"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2607.03525v3",
+          "short": "GameEngineBench",
+          "reading_note": "Tests run inside Unreal Engine 5 sessions and can inspect authoritative and replicated client state. The full-session verification section shows how a feature can compile and still fail for another player.",
+          "suggested_test": "Trigger one networked action with two clients. Assert server state and the second player's observable state, then save the first tick on which they agree."
+        },
+        {
+          "id": "2609.33678",
+          "title": "SWE-Game: Can Coding Agents Build the Games We Want?",
+          "authors": [
+            "Xiaoyu Chen",
+            "Lai Wei",
+            "Jin Wang",
+            "Xiangyu Zou",
+            "Ruochen Fan",
+            "Enze Luo",
+            "Mingzhe Yao",
+            "Jiahui Zhu",
+            "Yuhua Wen",
+            "Linghe Kong",
+            "Weiran Huang"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2609.33678v3",
+          "short": "SWE-Game",
+          "reading_note": "Executable Godot reference games ground tasks such as repair and porting. The useful design choice is to pair engine-state checks with a visual rubric and replayable inputs.",
+          "suggested_test": "Introduce a regression into a reference game. After agent repair, replay two previously working inputs as well as the failing one and compare state traces."
+        }
+      ]
+    },
+    {
+      "slug": "play-agents",
+      "title": "NPCs, gameplay agents and playtesting",
+      "question": "What can a character learn or remember, and which parts of a level do simulated players actually visit?",
+      "papers": [
+        {
+          "id": "2304.03442",
+          "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+          "authors": [
+            "Joon Sung Park",
+            "Joseph C. O'Brien",
+            "Carrie J. Cai",
+            "Meredith Ringel Morris",
+            "Percy Liang",
+            "Michael S. Bernstein"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2304.03442v2",
+          "short": "Generative Agents",
+          "reading_note": "The simulation uses memory, reflection and planning for social agents. Read how information spreads between characters to design tests of what an NPC could plausibly know.",
+          "suggested_test": "Tell a secret to one NPC and log every later conversation. Label the first moment a second character could legitimately repeat it."
+        },
+        {
+          "id": "2305.16291",
+          "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+          "authors": [
+            "Guanzhi Wang",
+            "Yuqi Xie",
+            "Yunfan Jiang",
+            "Ajay Mandlekar",
+            "Chaowei Xiao",
+            "Yuke Zhu",
+            "Linxi Fan",
+            "Anima Anandkumar"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2305.16291v2",
+          "short": "Voyager",
+          "reading_note": "An agent plays Minecraft using a curriculum, a reusable skill library and feedback from the environment. Inspect which learned routines transfer to a fresh game state.",
+          "suggested_test": "Teach one collecting routine, reset to a new world and record successful reuse, retries and any assumptions about the old location.",
+          "companion": {
+            "label": "Code",
+            "url": "https://github.com/MineDojo/Voyager"
+          }
+        },
+        {
+          "id": "1802.06881",
+          "title": "Automated Playtesting with Procedural Personas through MCTS with Evolved Heuristics",
+          "authors": [
+            "Christoffer Holmgård",
+            "Michael Cerny Green",
+            "Antonios Liapis",
+            "Julian Togelius"
+          ],
+          "year": 2018,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/1802.06881v1",
+          "short": "Procedural personas for playtesting",
+          "reading_note": "Archetypal players are implemented with Monte Carlo tree search and evolved decision heuristics. Different preferences can expose different routes through the same content.",
+          "suggested_test": "Run a reward seeker and an exit seeker through a small dungeon with the same search budget. Mark rooms visited by just one of them."
+        },
+        {
+          "id": "2107.11965",
+          "title": "Playtesting: What is Beyond Personas",
+          "authors": [
+            "Sinan Ariyurek",
+            "Elif Surer",
+            "Aysu Betin-Can"
+          ],
+          "year": 2021,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2107.11965v2",
+          "short": "Playtesting beyond fixed personas",
+          "reading_note": "The paper explores playtesters whose goals can change and how memory of earlier runs affects exploration. Look at coverage across repeated sessions.",
+          "suggested_test": "Run a tester three times with persistent memory and three times with resets. Compare newly discovered routes at equal action budgets."
+        }
+      ]
+    },
+    {
+      "slug": "audio",
+      "title": "Sound effects, Foley and music",
+      "question": "Can an impact land on the correct frame, an ambience loop cleanly and a melody survive a new arrangement?",
+      "papers": [
+        {
+          "id": "2407.01494",
+          "title": "FoleyCrafter: Bring Silent Videos to Life with Lifelike and Synchronized Sounds",
+          "authors": [
+            "Yiming Zhang",
+            "Yicheng Gu",
+            "Yanhong Zeng",
+            "Zhening Xing",
+            "Yuancheng Wang",
+            "Zhizheng Wu",
+            "Kai Chen"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2407.01494v1",
+          "short": "FoleyCrafter",
+          "reading_note": "Video-conditioned sound generation separates what a scene should sound like from when a sound event should happen. Timing control is especially useful for sparse events.",
+          "suggested_test": "Use a silent clip with two clearly marked foot contacts and a long pause. Measure each onset offset and count unwanted sounds during the pause."
+        },
+        {
+          "id": "2412.15322",
+          "title": "MMAudio: Taming Multimodal Joint Training for High-Quality Video-to-Audio Synthesis",
+          "authors": [
+            "Ho Kei Cheng",
+            "Masato Ishii",
+            "Akio Hayakawa",
+            "Takashi Shibuya",
+            "Alexander Schwing",
+            "Yuki Mitsufuji"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2412.15322v2",
+          "short": "MMAudio",
+          "reading_note": "Video and optional text condition sound synthesis. The synchronization module aligns video information to the audio timeline, useful when two events look alike but differ in timing.",
+          "suggested_test": "Move one of two visible impacts later by three frames and regenerate sound. Record whether its sound moves with it and whether the other onset stays put.",
+          "companion": {
+            "label": "Code",
+            "url": "https://github.com/hkchengrex/MMAudio"
+          }
+        },
+        {
+          "id": "2209.15352",
+          "title": "AudioGen: Textually Guided Audio Generation",
+          "authors": [
+            "Felix Kreuk",
+            "Gabriel Synnaeve",
+            "Adam Polyak",
+            "Uriel Singer",
+            "Alexandre Défossez",
+            "Jade Copet",
+            "Devi Parikh",
+            "Yaniv Taigman",
+            "Yossi Adi"
+          ],
+          "year": 2022,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2209.15352v2",
+          "short": "AudioGen",
+          "reading_note": "Descriptive text conditions environmental sound generation. Listen to how multiple named sources coexist when a game mix will require precise cues.",
+          "suggested_test": "Generate rain alone and rain with one bell. Compare how often the bell is audible and whether ambience remains usable across a loop boundary."
+        },
+        {
+          "id": "2306.05284",
+          "title": "Simple and Controllable Music Generation",
+          "authors": [
+            "Jade Copet",
+            "Felix Kreuk",
+            "Itai Gat",
+            "Tal Remez",
+            "David Kant",
+            "Gabriel Synnaeve",
+            "Yossi Adi",
+            "Alexandre Défossez"
+          ],
+          "year": 2023,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2306.05284v3",
+          "short": "MusicGen",
+          "reading_note": "MusicGen models several streams of audio tokens and supports text or melody conditioning. The conditioning comparisons are useful for keeping a motif across variations.",
+          "suggested_test": "Use the same short melody with two instrumentation prompts. Listen for preserved contour and test both clips at the game's loop point."
+        }
+      ]
+    },
+    {
+      "slug": "worlds",
+      "title": "Interactive video and world models",
+      "question": "Does an environment respond to input and remember what changed after it leaves the screen?",
+      "papers": [
+        {
+          "id": "2402.15391",
+          "title": "Genie: Generative Interactive Environments",
+          "authors": [
+            "Jake Bruce",
+            "Michael Dennis",
+            "Ashley Edwards",
+            "Jack Parker-Holder",
+            "Yuge Shi",
+            "Edward Hughes",
+            "Matthew Lai",
+            "Aditi Mavalankar",
+            "Richie Steigerwald",
+            "Chris Apps",
+            "Yusuf Aytar",
+            "Sarah Bechtle",
+            "Feryal Behbahani",
+            "Stephanie Chan",
+            "Nicolas Heess",
+            "Lucy Gonzalez",
+            "Simon Osindero",
+            "Sherjil Ozair",
+            "Scott Reed",
+            "Jingwei Zhang",
+            "Konrad Zolna",
+            "Jeff Clune",
+            "Nando de Freitas",
+            "Satinder Singh",
+            "Tim Rocktäschel"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2402.15391v1",
+          "short": "Genie",
+          "reading_note": "The method learns latent actions from unlabeled videos and generates interactive observations. Study how those actions are discovered and how consistently they take effect.",
+          "suggested_test": "In an available implementation or recorded rollout, repeat the same latent action near two similar ledges. Compare displacement and whether the action still clears each ledge."
+        },
+        {
+          "id": "2408.14837",
+          "title": "Diffusion Models Are Real-Time Game Engines",
+          "authors": [
+            "Dani Valevski",
+            "Yaniv Leviathan",
+            "Moab Arar",
+            "Shlomi Fruchter"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2408.14837v2",
+          "short": "GameNGen",
+          "reading_note": "Action-conditioned diffusion is trained on DOOM gameplay to simulate subsequent observations. The paper's long interactive rollouts make persistence a concrete evaluation question.",
+          "suggested_test": "Collect an item, turn away and return. Record whether it stays collected and whether the HUD value remains consistent across the trip."
+        },
+        {
+          "id": "2411.00769",
+          "title": "GameGen-X: Interactive Open-world Game Video Generation",
+          "authors": [
+            "Haoxuan Che",
+            "Xuanhua He",
+            "Quande Liu",
+            "Cheng Jin",
+            "Hao Chen"
+          ],
+          "year": 2024,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2411.00769v3",
+          "short": "GameGen-X",
+          "reading_note": "The paper studies open-world game video generation and instruction-controlled continuation. Its controls concern the future video content, which should be tested separately from executable rules.",
+          "suggested_test": "Continue one clip twice with opposite movement instructions. Compare direction of travel and which landmarks persist in both continuations."
+        },
+        {
+          "id": "2607.14076",
+          "title": "From Pixels to States: Rethinking Interactive World Models as Game Engines",
+          "authors": [
+            "Zhen Li",
+            "Zian Meng",
+            "Shuwei Shi",
+            "Mingliang Zhai",
+            "Jiaming Tan",
+            "Chuanhao Li",
+            "Kaipeng Zhang"
+          ],
+          "year": 2026,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2607.14076v1",
+          "short": "From Pixels to States",
+          "reading_note": "This review organizes interactive world models around action, state, observation and latency. It also describes data collection pairing player input and game state with rendered frames.",
+          "suggested_test": "Instrument a small game to log position, inventory and input on each tick. Replay a route and find visually similar frames that correspond to different game states."
+        }
+      ]
+    }
+  ],
+  "reading_paths": [
+    {
+      "title": "Keep a character on-model during an attack",
+      "note": "Follow the reference and pose inputs, see how palette constraints work, then inspect a held-out in-between.",
+      "papers": [
+        "2412.03685",
+        "palette-imputation",
+        "2610.16423"
+      ]
+    },
+    {
+      "title": "Deliver a clean transparent animation",
+      "note": "Compare native RGBA video, temporal human matting and prompted mask tracking. Decide which output your compositor needs.",
+      "papers": [
+        "2509.24979",
+        "2108.11515",
+        "2408.00714"
+      ]
+    },
+    {
+      "title": "Reduce latency while protecting motion quality",
+      "note": "Compare fewer sampling steps with caching, then choose motion and identity checks before timing a production run.",
+      "papers": [
+        "2202.00512",
+        "2411.19108",
+        "2311.17982"
+      ]
+    },
+    {
+      "title": "Verify what an AI developer shipped",
+      "note": "Start with visual feedback for one edit, then inspect replay of a full game and verification on a second client.",
+      "papers": [
+        "2602.11103",
+        "2606.17861",
+        "2607.03525"
+      ]
+    }
+  ]
+}

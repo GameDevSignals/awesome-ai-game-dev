@@ -1,17 +1,20 @@
-"""Validate the catalog; generate the public README from hand-written entries."""
+"""Validate the tool and paper catalogs and build the public Markdown pages."""
 import argparse
 import json
 import re
 from pathlib import Path
 
+from paper_catalog import pages as paper_pages
+
 ROOT=Path(__file__).resolve().parents[1]
-def render():
+def render(papers):
     entries=json.loads((ROOT/"catalog.json").read_text())
     assert len(set(x[2].lower() for x in entries))==len(entries)
     assert all(len(x)==5 and all(x) and re.fullmatch(r"[\w.-]+/[\w.-]+",x[2]) for x in entries)
     groups=list(dict.fromkeys(e[0] for e in entries))
     out=["# Awesome AI Game Dev","",
-        "A field guide for game developers choosing AI tools. Each entry links to its primary repository and suggests one small test you can run in a real production pipeline.","",
+        "A field guide for game developers choosing AI tools and research to try in production. Each tool entry links to its primary repository and suggests a small test.","",
+        f"[Research library](papers/README.md) · {sum(len(s['papers']) for s in papers['sections'])} papers across {len(papers['sections'])} topics, with reading notes and suggested experiments.","",
         "## Browse by task",""]
     for g in groups:out.append("- ["+g+"](#"+g.lower().replace(" ","-")+")")
     out.extend(["","## Three experiments to start with","",
@@ -28,7 +31,20 @@ def render():
         "","Code, checkpoints, training data and outputs can have different terms. Follow the upstream documents for the exact artifact you plan to use.",
         "","Corrections, counterexamples and reproducible comparisons are welcome. Include a disclosure if you built or fund the project you are submitting. The same rule applies to maintainers. [Contribution guide](CONTRIBUTING.md)",""]
     return "\n".join(out)
-if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--check",action="store_true");a=ap.parse_args();path=ROOT/"README.md"
-    if a.check:raise SystemExit(0 if path.is_file() and path.read_text()==render() else 1)
-    path.write_text(render())
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    catalog = json.loads((ROOT / "papers" / "catalog.json").read_text(encoding="utf-8"))
+    generated = paper_pages(catalog)
+    generated[Path("README.md")] = render(catalog)
+    stale = []
+    for relative, content in generated.items():
+        path = ROOT / relative
+        if args.check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != content:
+                stale.append(str(relative))
+        else:
+            path.write_text(content, encoding="utf-8")
+    if stale:
+        raise SystemExit("Regenerate with python3 scripts/build.py\n" + "\n".join(stale))

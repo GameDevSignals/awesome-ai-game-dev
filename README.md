@@ -1,6 +1,8 @@
 # Awesome AI Game Dev
 
-A field guide for game developers choosing AI tools. Each entry links to its primary repository and suggests one small test you can run in a real production pipeline.
+A field guide for game developers choosing AI tools and research to try in production. Each tool entry links to its primary repository and suggests a small test.
+
+[Research library](papers/README.md) · 47 papers across 11 topics, with reading notes and suggested experiments.
 
 ## Browse by task
 
