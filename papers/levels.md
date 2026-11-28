@@ -10,6 +10,7 @@ Can generated levels satisfy design constraints, remain solvable and still play 
 - [PCGRL](#paper-2001-09212)
 - [MarioGPT](#paper-2302-05981)
 - [Illuminating Mario scenes](#paper-2007-05674)
+- [PCG Benchmark](#paper-2503-21474)
 
 <a name="paper-1702-00539"></a>
 
@@ -58,3 +59,15 @@ Quality-diversity search catalogs playable scenes by designer-selected gameplay 
 **Suggested test.** Build a small grid indexed by jump count and enemy count. Fill each cell with a solver-verified level and inspect the empty cells.
 
 [Paper](https://arxiv.org/abs/2007.05674v4)
+
+<a name="paper-2503-21474"></a>
+
+## The Procedural Content Generation Benchmark: An Open-source Testbed for Generative Challenges in Games
+
+Ahmed Khalifa et al. · 2025 · arXiv v2
+
+Each task defines what counts as valid content, how two outputs differ and how a designer can specify a target. Inspect the maze's tile-distance metric before treating a diversity score as evidence of different player experiences.
+
+**Suggested test.** Pass an identical maze four times, then rotate that maze three times to form a second batch. Compare diversity with the measured path lengths in both batches.
+
+[Paper](https://arxiv.org/abs/2503.21474v2) · [Author repository](https://github.com/amidos2006/pcg_benchmark)

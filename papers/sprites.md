@@ -12,6 +12,7 @@ Which parts of a character can a reference image, a pose sequence, a neighboring
 - [Previous, middle or next sprite frame](#paper-2610-27253)
 - [ToonCrafter](#paper-2405-17933)
 - [Portrait to sprite sheet](#paper-surrey-sprites)
+- [CharacterGAN](#paper-2102-03141)
 
 <a name="paper-2412-03685"></a>
 
@@ -84,3 +85,15 @@ This one-page author paper compares applying a pixelation filter after animating
 **Suggested test.** Give both routes the same portrait and pose sequence. Compare silhouette, palette size and recognition of the face after reducing both outputs to game resolution.
 
 [Paper](https://marcovolino.github.io/docs/papers/2025-wong-cvmp.pdf) · [Author poster](https://marcovolino.github.io/docs/posters/2025-wong-cvmp.pdf)
+
+<a name="paper-2102-03141"></a>
+
+## CharacterGAN: Few-Shot Keypoint Character Animation and Reposing
+
+Tobias Hinz et al. · 2021 · arXiv v3
+
+The drawings, animator-chosen joints and layer order all belong to the same character and viewpoint. The layer order matters when one limb passes in front of another. The examples make the cost of preparing those drawings visible.
+
+**Suggested test.** Withhold one pose. Mark the joints on that drawing and use them to drive the trained character. Compare the hand silhouette and the front-to-back order at a crossing.
+
+[Paper](https://arxiv.org/abs/2102.03141v3) · [Author repository](https://github.com/tohinz/CharacterGAN)

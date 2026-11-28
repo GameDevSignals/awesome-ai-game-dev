@@ -111,6 +111,28 @@
             "label": "Author poster",
             "url": "https://marcovolino.github.io/docs/posters/2025-wong-cvmp.pdf"
           }
+        },
+        {
+          "id": "2102.03141",
+          "title": "CharacterGAN: Few-Shot Keypoint Character Animation and Reposing",
+          "authors": [
+            "Tobias Hinz",
+            "Matthew Fisher",
+            "Oliver Wang",
+            "Eli Shechtman",
+            "Stefan Wermter"
+          ],
+          "year": 2021,
+          "source": "arXiv",
+          "revision": "3",
+          "url": "https://arxiv.org/abs/2102.03141v3",
+          "short": "CharacterGAN",
+          "reading_note": "The drawings, animator-chosen joints and layer order all belong to the same character and viewpoint. The layer order matters when one limb passes in front of another. The examples make the cost of preparing those drawings visible.",
+          "suggested_test": "Withhold one pose. Mark the joints on that drawing and use them to drive the trained character. Compare the hand silhouette and the front-to-back order at a crossing.",
+          "companion": {
+            "label": "Author repository",
+            "url": "https://github.com/tohinz/CharacterGAN"
+          }
         }
       ]
     },
@@ -435,6 +457,29 @@
           "short": "VBench-2.0",
           "reading_note": "This benchmark extends evaluation to capabilities including human fidelity, physics and controllability. Its fine-grained examples suggest failure cases for an art team's review set.",
           "suggested_test": "Prepare a clip with a duplicated limb and another with a sliding support foot. Compare automated scores with independent judgments from two animators."
+        },
+        {
+          "id": "2211.05709",
+          "title": "AnimeRun: 2D Animation Visual Correspondence from Open Source 3D Movies",
+          "authors": [
+            "Li Siyao",
+            "Yuhang Li",
+            "Bo Li",
+            "Chao Dong",
+            "Ziwei Liu",
+            "Chen Change Loy"
+          ],
+          "year": 2022,
+          "source": "arXiv",
+          "revision": "1",
+          "url": "https://arxiv.org/abs/2211.05709v1",
+          "short": "AnimeRun",
+          "reading_note": "Rendering animated 3D scenes gives the authors frame pairs with known motion and region correspondence. The annotations let you distinguish following the wrong patch of flat color from losing a region that went out of sight.",
+          "suggested_test": "Choose a pair containing an occlusion. Compare two trackers on matched visible regions, then count how often each assigns a match to a region labeled unmatched.",
+          "companion": {
+            "label": "Author repository",
+            "url": "https://github.com/lisiyao21/AnimeRun"
+          }
         }
       ]
     },
@@ -777,6 +822,29 @@
           "short": "Illuminating Mario scenes",
           "reading_note": "Quality-diversity search catalogs playable scenes by designer-selected gameplay measures. Read how the archive is organized to see which combinations remain unexplored.",
           "suggested_test": "Build a small grid indexed by jump count and enemy count. Fill each cell with a solver-verified level and inspect the empty cells."
+        },
+        {
+          "id": "2503.21474",
+          "title": "The Procedural Content Generation Benchmark: An Open-source Testbed for Generative Challenges in Games",
+          "authors": [
+            "Ahmed Khalifa",
+            "Roberto Gallotta",
+            "Matthew Barthet",
+            "Antonios Liapis",
+            "Julian Togelius",
+            "Georgios N. Yannakakis"
+          ],
+          "year": 2025,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/2503.21474v2",
+          "short": "PCG Benchmark",
+          "reading_note": "Each task defines what counts as valid content, how two outputs differ and how a designer can specify a target. Inspect the maze's tile-distance metric before treating a diversity score as evidence of different player experiences.",
+          "suggested_test": "Pass an identical maze four times, then rotate that maze three times to form a second batch. Compare diversity with the measured path lengths in both batches.",
+          "companion": {
+            "label": "Author repository",
+            "url": "https://github.com/amidos2006/pcg_benchmark"
+          }
         }
       ]
     },
@@ -979,6 +1047,36 @@
           "short": "Playtesting beyond fixed personas",
           "reading_note": "The paper explores playtesters whose goals can change and how memory of earlier runs affects exploration. Look at coverage across repeated sessions.",
           "suggested_test": "Run a tester three times with persistent memory and three times with resets. Compare newly discovered routes at equal action budgets."
+        },
+        {
+          "id": "1806.11532",
+          "title": "TextWorld: A Learning Environment for Text-based Games",
+          "authors": [
+            "Marc-Alexandre Côté",
+            "Ákos Kádár",
+            "Xingdi Yuan",
+            "Ben Kybartas",
+            "Tavian Barnes",
+            "Emery Fine",
+            "James Moore",
+            "Ruo Yu Tao",
+            "Matthew Hausknecht",
+            "Layla El Asri",
+            "Mahmoud Adada",
+            "Wendy Tay",
+            "Adam Trischler"
+          ],
+          "year": 2018,
+          "source": "arXiv",
+          "revision": "2",
+          "url": "https://arxiv.org/abs/1806.11532v2",
+          "short": "TextWorld",
+          "reading_note": "The generator builds a world and a quest whose conditions the game can check. A repeatable text adventure gives an agent developer a way to compare action sequences against the resulting world state.",
+          "suggested_test": "Use the same quest seed for both runs. Have one agent skip a required pickup and record whether its success message agrees with the game's own completion signal.",
+          "companion": {
+            "label": "Author repository",
+            "url": "https://github.com/microsoft/TextWorld"
+          }
         }
       ]
     },

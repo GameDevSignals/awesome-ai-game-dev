@@ -2,7 +2,9 @@
 
 A field guide for game developers choosing AI tools and research to try in production. Each tool entry links to its primary repository and suggests a small test.
 
-[Research library](papers/README.md) · 47 papers across 11 topics, with reading notes and suggested experiments.
+[Research library](papers/README.md) · 51 papers across 11 topics, with reading notes and suggested experiments.
+
+Browse [free game assets](resources.md#free-game-assets), [hosted art and animation services](resources.md#hosted-creation-services), and [game music downloads and AI composition](resources.md#music-for-games). Find the [community collections behind this guide](collections.md).
 
 ## Browse by task
 
@@ -12,6 +14,7 @@ A field guide for game developers choosing AI tools and research to try in produ
 - [Audio and dialogue](#audio-and-dialogue)
 - [Gameplay agents](#gameplay-agents)
 - [Runtime and evaluation](#runtime-and-evaluation)
+- [Procedural level design](#procedural-level-design)
 
 ## Three experiments to start with
 
@@ -35,6 +38,9 @@ A field guide for game developers choosing AI tools and research to try in produ
 | AnimateDiff · [repository](https://github.com/guoyww/AnimateDiff) | Add motion modules to compatible image diffusion pipelines. | Repeat the same short action with three seeds. Inspect the transition into the final pose. |
 | Wan 2.2 · [repository](https://github.com/Wan-Video/Wan2.2) | Generate video using the image- or text-conditioned variant appropriate to the task. | Test a side-on action on a flat background. Save frame count, model revision, GPU and warm runtime. |
 | SAM 2 · [repository](https://github.com/facebookresearch/sam2) | Propagate prompted object masks through a video. | Track a scarf across a body crossing. Inspect the mask on black and white backdrops at native scale. |
+| CharacterGAN · [repository](https://github.com/tohinz/CharacterGAN) | Repose one illustrated character using a few same-view drawings, labeled joints and a layer order. | Hold one drawing out of training. Recreate its pose and inspect the wrist when it crosses the torso. |
+| Sprite Fusion Pixel Snapper · [repository](https://github.com/Hugo-Dz/spritefusion-pixel-snapper) | Recover a pixel grid and constrain a raster image to a palette. The CLI accepts a fixed pixel size for a batch. | Process the same eight frames with automatic and fixed grid size. Compare canvas size, one-pixel outlines and transparency against the originals. |
+| MimicMotion · [repository](https://github.com/Tencent/MimicMotion) | Drive a reference character with poses from a motion clip to generate human movement. | Reuse one reference and a short sidestep. Flag foot slides and frames where the far elbow disappears behind the torso. |
 
 ## 3D assets
 
@@ -42,6 +48,7 @@ A field guide for game developers choosing AI tools and research to try in produ
 |---|---|---|
 | TRELLIS · [repository](https://github.com/microsoft/TRELLIS) | Generate structured 3D representations from reference material. | Use a prop with an asymmetric handle; inspect hidden faces, normals and the exported asset in-engine. |
 | Hunyuan3D 2 · [repository](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | Explore shape generation and texture synthesis for 3D assets. | Put a generated prop beside an authored asset under identical lighting. Record mesh density and texture size. |
+| TripoSR · [repository](https://github.com/VAST-AI-Research/TripoSR) | Reconstruct an object mesh from one view as a starting point for a 3D prop. | Photograph an asymmetric prop. Keep a rear view out of the input and compare it to a turntable of the mesh. |
 
 ## Audio and dialogue
 
@@ -49,6 +56,7 @@ A field guide for game developers choosing AI tools and research to try in produ
 |---|---|---|
 | AudioCraft · [repository](https://github.com/facebookresearch/audiocraft) | Explore music and sound generation, including AudioGen and MusicGen. | Generate a short ambience, listen across a loop boundary, and read the terms for the exact weights before shipping. |
 | whisper.cpp · [repository](https://github.com/ggml-org/whisper.cpp) | Run speech recognition locally for dialogue tools and accessibility prototypes. | Record five lines with invented character names and compare transcripts and latency on the target CPU. |
+| LLM for Unity · [repository](https://github.com/undreamai/LLMUnity) | Run a language model in a Unity game and give an NPC local dialogue. | Build a scene with one quest giver. Disconnect the network after setup, ask five questions with known answers and time the first token on the target device. |
 
 ## Gameplay agents
 
@@ -57,6 +65,7 @@ A field guide for game developers choosing AI tools and research to try in produ
 | Unity ML-Agents · [repository](https://github.com/Unity-Technologies/ml-agents) | Train policies or imitation agents inside Unity environments. | Train on one layout and evaluate on unseen layouts; retain the random seeds and the failure replay. |
 | OpenSpiel · [repository](https://github.com/google-deepmind/open_spiel) | Build controlled experiments with game-theoretic environments and algorithms. | Compare a policy to a fixed opponent across both player positions and held-out seeds. |
 | Video PreTraining · [repository](https://github.com/openai/Video-Pre-Training) | Study a policy trained from video and interaction data for Minecraft. | Read the environment and action representation before adapting the evaluation to another game. |
+| TextWorld · [repository](https://github.com/microsoft/TextWorld) | Generate text adventures with quests and game states for repeatable agent tests. | Replay a fixed-seed quest with and without picking up the required item. Compare the final quest state and the agent's report. |
 
 ## Runtime and evaluation
 
@@ -65,6 +74,13 @@ A field guide for game developers choosing AI tools and research to try in produ
 | OpenVINO · [repository](https://github.com/openvinotoolkit/openvino) | Optimize and run exported models on supported hardware. | Compare outputs before and after export, then measure p50 and p95 on the target device. |
 | llama.cpp · [repository](https://github.com/ggml-org/llama.cpp) | Run local language models for tools or dialogue experiments. | Measure time to first token and peak memory with an actual scene prompt and context size. |
 | VBench · [repository](https://github.com/Vchitect/VBench) | Evaluate dimensions of video generation such as subject consistency and motion. | Pair general video scores with a game-specific contact frame, loop seam and silhouette check. |
+| AnimeRun · [repository](https://github.com/lisiyao21/AnimeRun) | Evaluate frame correspondence in drawn-style footage using reference flow and segment matches derived from 3D scenes. | Score visible region matches separately from unmatched regions where a surface becomes hidden. Then inspect a sleeve crossing on a game sprite. |
+
+## Procedural level design
+
+| Project | What it does | First test |
+|---|---|---|
+| PCG Benchmark · [repository](https://github.com/amidos2006/pcg_benchmark) | Score generated game content on task-specific quality, diversity and control targets. | Give the maze task four copies of a layout, then four rotations. Inspect which scores change even though the route through the maze is the same. |
 
 ## How entries are selected
 

@@ -15,6 +15,7 @@ def render(papers):
     out=["# Awesome AI Game Dev","",
         "A field guide for game developers choosing AI tools and research to try in production. Each tool entry links to its primary repository and suggests a small test.","",
         f"[Research library](papers/README.md) · {sum(len(s['papers']) for s in papers['sections'])} papers across {len(papers['sections'])} topics, with reading notes and suggested experiments.","",
+        "Browse [free game assets](resources.md#free-game-assets), [hosted art and animation services](resources.md#hosted-creation-services), and [game music downloads and AI composition](resources.md#music-for-games). Find the [community collections behind this guide](collections.md).","",
         "## Browse by task",""]
     for g in groups:out.append("- ["+g+"](#"+g.lower().replace(" ","-")+")")
     out.extend(["","## Three experiments to start with","",
