@@ -6,31 +6,87 @@ from pathlib import Path
 
 from paper_catalog import pages as paper_pages
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def render(papers):
-    entries=json.loads((ROOT/"catalog.json").read_text())
-    assert len(set(x[2].lower() for x in entries))==len(entries)
-    assert all(len(x)==5 and all(x) and re.fullmatch(r"[\w.-]+/[\w.-]+",x[2]) for x in entries)
-    groups=list(dict.fromkeys(e[0] for e in entries))
-    out=["# Awesome AI Game Dev","",
-        "A field guide for game developers choosing AI tools and research to try in production. Each tool entry links to its primary repository and suggests a small test.","",
-        f"[Research library](papers/README.md) · {sum(len(s['papers']) for s in papers['sections'])} papers across {len(papers['sections'])} topics, with reading notes and suggested experiments.","",
-        "Browse [free game assets](resources.md#free-game-assets), [hosted art and animation services](resources.md#hosted-creation-services), and [game music downloads and AI composition](resources.md#music-for-games). Find the [community collections behind this guide](collections.md).","",
-        "## Browse by task",""]
-    for g in groups:out.append("- ["+g+"](#"+g.lower().replace(" ","-")+")")
-    out.extend(["","## Three experiments to start with","",
-        "- **Generate a usable attack sprite.** Fix the starting pose, camera, canvas and seed. Inspect the weapon on the contact frame, composite every frame on black and white, then test the delivered timings inside the game.",
-        "- **Let an agent edit a scene.** Record a clean starting commit, let it perform one change, run the project, and ask it to revert. Save the diff and a play-mode capture.",
-        "- **Benchmark inference on the shipping device.** Log the cold start separately, keep failed runs in the report, and compare warm latency for the same input, output size and quality setting.",""])
+    entries = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    assert len({entry[2].lower() for entry in entries}) == len(entries)
+    assert all(len(entry) == 5 and all(entry) and re.fullmatch(r"[\w.-]+/[\w.-]+", entry[2]) for entry in entries)
+    groups = list(dict.fromkeys(entry[0] for entry in entries))
+    paper_count = sum(len(section["papers"]) for section in papers["sections"])
+    out = [
+        "# Awesome AI Game Dev",
+        "",
+        "<picture>",
+        '  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/sprite-workbench.gif">',
+        '  <img src="assets/sprite-workbench.png" width="1200" alt="A pixel artist’s workbench with an arcade joystick, character poses on a CRT and a small audio monitor.">',
+        "</picture>",
+        "",
+        "A field guide to making games with AI. Find a tool, try it in a scene, and see what survives contact with the game engine.",
+        "",
+        f"**[{len(entries)} projects](#project-directory)** · **[{paper_count} papers](papers/README.md)** · **[Free game assets](resources.md#free-game-assets)** · **[Game music](resources.md#music-for-games)**",
+        "",
+        '<a name="three-experiments-to-start-with"></a>',
+        "",
+        "## Pick a side quest",
+        "",
+        "<details>",
+        "<summary><strong>🎞️ Catch the wandering hat</strong> · Character animation</summary>",
+        "",
+        "Your swordsman looks right at rest. At full reach, the brim doubles in width. Pin the camera, canvas and seed, then step through the contact frame and the recovery. Composite the result on black and white and check the timing in the engine.",
+        "",
+        "[Sprite research](papers/sprites.md) · [Motion and rigging](papers/motion.md) · [Hosted animation tools](resources.md#hosted-creation-services)",
+        "",
+        "</details>",
+        "",
+        "<details>",
+        "<summary><strong>🎧 Find the seam</strong> · Game audio</summary>",
+        "",
+        "Put an eight-bar battle loop in a room and stay for three repeats. Can you hear where the track restarts? Switch to exploration on the next bar and listen for a late beat or a chopped reverb tail.",
+        "",
+        "[Music downloads and AI composition](resources.md#music-for-games) · [Game audio research](papers/audio.md)",
+        "",
+        "</details>",
+        "",
+        "<details>",
+        "<summary><strong>🗺️ Try to fool a maze score</strong> · Procedural levels</summary>",
+        "",
+        "Give a benchmark four copies of one maze, then four rotations. Predict which score changes before opening the run. It takes a short Python snippet to check your guess.",
+        "",
+        "[The maze, code and measured scores](collections.md#one-maze-four-orientations)",
+        "",
+        "</details>",
+        "",
+        '<a name="browse-by-task"></a>',
+        "",
+        "## Project directory",
+        "",
+        "Every project links to its authors. Each entry suggests a first test.",
+        "",
+    ]
+    links = [f"[{group}](#{group.lower().replace(' ', '-')})" for group in groups]
+    out.extend([" · ".join(links), ""])
     for group in groups:
-        out+=["## "+group,"","| Project | What it does | First test |","|---|---|---|"]
-        for _,name,repo,what,test in (r for r in entries if r[0]==group):
-            out.append("| "+name+" · [repository](https://github.com/"+repo+") | "+what+" | "+test+" |")
-        out+=[""]
-    out+=["## How entries are selected","",
-        "We look for a primary source, a concrete game-development use case, and a result someone else can inspect. The tests above are suggestions. Published test results will identify the version, input, hardware and measurements.",
-        "","Code, checkpoints, training data and outputs can have different terms. Follow the upstream documents for the exact artifact you plan to use.",
-        "","Corrections, counterexamples and reproducible comparisons are welcome. Include a disclosure if you built or fund the project you are submitting. The same rule applies to maintainers. [Contribution guide](CONTRIBUTING.md)",""]
+        out.extend([f"### {group}", ""])
+        for _, name, repo, description, test in (entry for entry in entries if entry[0] == group):
+            out.extend([f"- **[{name}](https://github.com/{repo})** — {description}<br>", f"  *Try it.* {test}"])
+        out.append("")
+    out.extend([
+        "## At the test bench",
+        "",
+        "- **Editor agents.** Start from a clean commit, request one scene edit, enter Play Mode and ask the agent to undo its change. Keep the diff and the capture. [Engine-agent research](papers/engine-agents.md)",
+        "- **Inference speed.** Time a cold start and warm runs separately on the shipping device. Match input, output size and quality setting, and count failed attempts. [Efficiency papers](papers/efficiency.md)",
+        "",
+        "## How entries are selected",
+        "",
+        "We look for a primary source, a game-development use case and a result another developer can inspect. Published runs identify the version, inputs, hardware and measurements. [Community collections and run records](collections.md)",
+        "",
+        "Check the terms for the exact code, weights, training data or output you plan to use. [Assets and licenses](resources.md#free-game-assets)",
+        "",
+        "Have a failure case or a better test? Include the project revision and what happened in the game. Contributors and maintainers disclose when they built or fund a listed project. [Contribution guide](CONTRIBUTING.md)",
+        "",
+    ])
     return "\n".join(out)
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
